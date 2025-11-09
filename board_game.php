@@ -54,7 +54,7 @@
             /*margin: 10px 30px 10px 10px;*/
         }
 
-        #check-death {
+        #menu-modal {
             float: left;
         }
 
@@ -188,7 +188,7 @@
         }
 
         .breathing-text {
-            background: linear-gradient(to right, red, #0051ba);
+            background: linear-gradient(to right, #00f910, #004cff);
             /*background-clip: text;*/
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
@@ -353,10 +353,10 @@ foreach ($roleData as $player) {
 <body>
 <div class="container">
     <div id="top-bar">
-        <a href="./" target="_self" class="btn primary-btn" id="quit">退出房间</a>
+        <a href="./" target="_self" class="btn primary-btn" id="quit">退出</a>
         <!--        <a href="./" target="_self" class="btn primary-btn" id="quit"><i class="fa-solid fa-arrow-right-from-bracket"></i> 退出</a>-->
-        <a href="./" class="btn primary-btn" id="check-death" style="display: none">公布死者</a>
-<!--        <button id="open-modal" class="btn primary-btn">菜单</button>-->
+<!--        <a href="./" class="btn primary-btn" id="check-death" style="">公布死者</a>-->
+        <a id="open-modal" class="btn primary-btn">菜单</a>
 
 
         <div id="game-roles">
@@ -367,13 +367,15 @@ foreach ($roleData as $player) {
             }
             ?>
         </div>
-        <div id="my-modal" class="modal">
+        <div id="menu-modal" class="modal">
             <div class="modal-content">
                 <span class="close">关闭<span style="font-size: 40px">&times;</span></span>
                 <div class="modal-button-list">
-                    <button class="btn">公布死者</button>
-                    <button class="btn">查看全部信息</button>
-                    <button class="btn">刷新游戏</button>
+                    <button class="btn" id="check-death">公布死者</button>
+                    <button class="btn" id="random-pick">随机发言顺序</button>
+                    <button class="btn" id="random-direction">随机左右</button>
+<!--                    <button class="btn">查看全部信息</button>-->
+<!--                    <button class="btn">刷新游戏</button>-->
                 </div>
 
             </div>
@@ -440,6 +442,7 @@ foreach ($roleData as $player) {
     // });
 
     function getMessage() {
+ //       console.log('getMessage called', new Date().toLocaleTimeString());
         fetch(`action.php?name=game_data&game_id=${gameId}&player_number=${number}&key=${key}`)
             .then(response => response.json())
             .then(data => {
@@ -524,29 +527,84 @@ foreach ($roleData as $player) {
 
     });
 
+    // const
+    document.getElementById('random-pick').addEventListener('click', (event) => {
+        // 取消默认行为
+        event.preventDefault();
+
+        const button = event.target; // 当前按钮
+        var used = localStorage.getItem('randomPick');
+        if (used) {
+            button.textContent = "已使用";
+            return;
+        }
+
+        const total =  <?php echo count($gameData['role']) ?>;
+
+        // 弹出确认框
+        const confirmed = confirm(`确定要随机选择发言顺序?每人每局限用一次`);
+        if (!confirmed) return; // 如果点“取消”，直接退出
+
+        // 生成随机号码（1 ~ total）
+        const num = Math.floor(Math.random() * total) + 1;
+
+        // 随机选择“往大”或“往小”
+        const direction = Math.random() < 0.5 ? "往大" : "往小";
+
+        // 弹出结果
+        alert(`随机号码：${num}\n方向：${direction}`);
+        localStorage.setItem("randomPick", '1');
+        button.textContent = "已使用";
+    });
+
+    document.getElementById('random-direction').addEventListener('click', (event) => {
+        // 取消默认行为
+        event.preventDefault();
+
+        const button = event.target; // 当前按钮
+        var used = localStorage.getItem('randomDirection');
+        if (used) {
+            button.textContent = "已使用";
+            return;
+        }
+
+        // 弹出确认框
+        const confirmed = confirm(`确定要随机选择左右?每人每局限用一次`);
+        if (!confirmed) return; // 如果点“取消”，直接退出
+
+        // 随机选择“往大”或“往小”
+        const direction = Math.random() < 0.5 ? "左" : "右";
+
+        // 弹出结果
+        alert(`随机方向：${direction}`);
+        localStorage.setItem("randomDirection", '1');
+        button.textContent = "已使用";
+    });
+
+
     // 获取 modal 元素和按钮元素
-    var modal = document.getElementById("my-modal");
-   // var btn = document.getElementById("open-modal");
+    var modal = document.getElementById("menu-modal");
+    var btn = document.getElementById("open-modal");
 
     // 获取关闭按钮元素
     var closeBtn = document.getElementsByClassName("close")[0];
 
-    // 点击按钮时打开 modal
-    // btn.onclick = function() {
-    //     modal.style.display = "block";
-    // }
+    //点击按钮时打开 modal
+    btn.onclick = function() {
+        modal.style.display = "block";
+    }
 
-    // 点击关闭按钮或在 modal 外点击时关闭 modal
-    // window.onclick = function(event) {
-    //     if (event.target == modal) {
-    //         modal.style.display = "none";
-    //     }
-    // }
+    //点击关闭按钮或在 modal 外点击时关闭 modal
+    window.onclick = function(event) {
+        if (event.target == modal) {
+            modal.style.display = "none";
+        }
+    }
 
-    // 点击关闭按钮时关闭 modal
-    // closeBtn.onclick = function() {
-    //     modal.style.display = "none";
-    // }
+    //点击关闭按钮时关闭 modal
+    closeBtn.onclick = function() {
+        modal.style.display = "none";
+    }
 
 
     // 每隔1秒刷新
