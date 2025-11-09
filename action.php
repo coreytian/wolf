@@ -290,6 +290,15 @@ if ($_REQUEST['name'] == 'blackwolf_end') {
     updateStatus(nextStep(6));
 }
 
+if ($_REQUEST['name'] == 'hunzi_end') {
+    $gameData = getGameData();
+    $gameData['action']['hunzi_model'] = $_REQUEST['model'];
+    saveGameData($gameData);
+
+    sleep(3);
+    updateStatus(nextStep(7));
+}
+
 if ($_REQUEST['name'] == 'check_death') {
     $data = [];
     $gameData = getGameData();
@@ -599,6 +608,10 @@ function messageAll($gameData)
 
     if ($status == '6') {
         return createMessage('黑狼王 请睁眼看狼枪状态');
+    }
+
+    if ($status == '7') {
+        return createMessage('混子 请睁眼选择榜样');
     }
 
     if ($status == '99') {

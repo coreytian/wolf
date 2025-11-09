@@ -395,6 +395,7 @@ foreach ($roleData as $player) {
     // 从localStorage中读取玩家号码和角色信息
     var number = localStorage.getItem('playerNumber');
     var role = localStorage.getItem('playerRole');
+    var info = localStorage.getItem('playerInfo') || '';
     var name = localStorage.getItem('playerName');
     var key = localStorage.getItem('playerKey');
     var gameId = localStorage.getItem('gameId');
@@ -403,7 +404,7 @@ foreach ($roleData as $player) {
     // 将玩家号码和角色信息显示在页面上
     if (number && role && key && gameId) {
         //document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<span id="player-info-role" class="animate-load">【${role}】</span>`;
-         document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<button  id="show-role"  class="blink-animation btn">查看身份</button> <span id="player-info-role"  style="display: none;"><strong>【${role}】</strong>(3秒后隐藏)</span>`;
+         document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<button  id="show-role"  class="blink-animation btn">查看身份</button> <span id="player-info-role"  style="display: none;"><strong>【${role}】${info}</strong>(3秒后隐藏)</span>`;
     } else {
         document.getElementById('player-info').innerHTML = '你还没有选号码，请退出';
     }
@@ -413,7 +414,13 @@ foreach ($roleData as $player) {
 
     showRoleButton.addEventListener('click',  (event) => {
         event.preventDefault();
+
+        // 每次点击时都重新读取 localStorage 中的角色信息
+        const role = localStorage.getItem('playerRole');
+        const info = localStorage.getItem('playerInfo') || '';
+
         // 显示角色信息
+        playerInfoRole.innerHTML = `<strong>【${role}】${info}</strong>(3秒后隐藏)`;
         playerInfoRole.style.display = 'inline'; // 或者 'block', 具体取决于你的布局需求
 
         // 延迟3秒后隐藏角色信息
@@ -592,6 +599,17 @@ foreach ($roleData as $player) {
     if (role == "黑狼王") {
         const iframe = document.createElement('iframe');
         iframe.setAttribute('src', 'board_blackwolf.php');
+        iframe.setAttribute('width', '800');
+        iframe.setAttribute('height', '800');
+        iframe.style.border = "none";
+
+        // 将 iframe 添加到 board div 下面
+        document.getElementById('board').appendChild(iframe);
+    }
+
+    if (role == "混子") {
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('src', 'board_hunzi.php');
         iframe.setAttribute('width', '800');
         iframe.setAttribute('height', '800');
         iframe.style.border = "none";

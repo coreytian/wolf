@@ -211,6 +211,7 @@ $gameId = $gameData['id'];
             localStorage.removeItem("playerRole");
             localStorage.removeItem("gameId");
             localStorage.removeItem("playerKey");
+            localStorage.removeItem("playerInfo");
         }
         const playerName = localStorage.getItem("playerName");
         if (playerName) {
