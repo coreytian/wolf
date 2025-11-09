@@ -1,0 +1,605 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+          integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+    <title>狼人杀游戏页面</title>
+    <style>
+
+        @media screen and (min-width: 992px) {
+            body {
+                transform: scale(0.6); /* 缩小50% */
+                transform-origin: top center; /* 缩放的中心点为页面左上角 */
+            }
+        }
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F5F5;
+            margin: 0;
+            padding: 0;
+            font-size: 30px;
+            color: #555;
+
+        }
+
+        .container {
+            max-width: 1000px;
+            min-height: 1600px;
+            margin: 0 auto;
+            padding: 0;
+            background-color: #FFFFFF;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+
+            /*background-repeat: no-repeat;*/
+            /*background-size: contain;*/
+            /*background-color: rgba(255, 255, 255, 0.5);*/
+            /*background-image: url("./p1.jpg");*/
+        }
+
+
+        #top-bar {
+            padding: 40px 30px 0;
+            /*border-bottom: #00688b3d;*/
+            /*border-bottom-style: solid;*/
+            height: 100px;
+            background: #ddd;
+        }
+
+        #quit {
+            float: left;
+            /*margin: 10px 30px 10px 10px;*/
+        }
+
+        #check-death {
+            float: left;
+        }
+
+        #game-roles {
+            font-size: 25px;
+            color: #008CBA;
+            padding-top: 10px;
+        }
+
+        #player-bar {
+            padding: 15px 30px 30px;
+            background: #ddd;
+        }
+
+
+        #player-info {
+            clear: both;
+            font-size: 45px;
+            margin: 0 0 30px;
+        }
+
+        #show-role {
+            font-size: 40px;
+            margin: 0 30px;
+        }
+
+        #player-info-role {
+            /*opacity: 100;*/
+
+        }
+
+        .animate-load {
+            animation: flash 1s 1s ease-in-out;
+        }
+
+        .animate {
+            animation: fadeIn 4s, flash 1s 0.5s ease-in-out, flash 1s 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            0% {
+                opacity: 1;
+            }
+            70% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+            }
+        }
+
+        @keyframes flash {
+            0% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.3;
+            }
+            100% {
+                opacity: 1;
+            }
+        }
+
+
+        #in-game-players {
+            display: flex;
+            flex-wrap: wrap;
+            font-size: 23px;
+        }
+
+        .player-box {
+            color: #555;
+            flex: 1 0 18%;
+            max-width: 20%;
+            min-width: 140px;
+            height:46px;
+            /*margin-bottom: 10px;*/
+            /* background-color: #00000026; */
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            padding: 3px 8px 3px 6px;
+            /*margin-right: 18px;*/
+            box-sizing: border-box;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            /* text-align: center; */
+        }
+
+        .player-box .fa-stack {
+            width: 1em;
+            height: 2em;
+            line-height: 2em;
+        }
+
+        .player-box i {
+            font-size: 1em;
+        }
+
+        .player-box-number {
+            margin-right: 3px;
+        }
+
+        .player-box-name {
+            left: 58px;
+        }
+
+        .player-box span:first-child {
+        }
+
+        #message-bar {
+            padding: 60px 30px 30px;
+        }
+
+        #time {
+            /*text-align: center;*/
+            /* margin-right: 50px; */
+            font-size: 40px;
+        }
+
+        #message {
+            padding: 15px 30px 10px;
+            text-align: center;
+            font-size: 90px;
+            font-weight: bold;
+        }
+
+        #board {
+            text-align: center;
+            padding-left: 40px;
+        }
+
+        .breathing-text {
+            background: linear-gradient(to right, red, #0051ba);
+            /*background-clip: text;*/
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation-name: breathing;
+            animation-duration: 3s;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+
+        @keyframes breathing {
+            0% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0.3;
+            }
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: transparent;
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 24px;
+            margin-right: 20px;
+            margin-bottom: 10px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: #3e8e41;
+        }
+
+        /* 首选项按钮样式 */
+        .primary-btn {
+            font-size: 44px;
+            background-color: #008CBA;
+        }
+
+        .primary-btn:hover {
+            background-color: #00688B;
+        }
+
+
+
+
+        #open-modal {
+            float:left;
+        }
+        /* 隐藏 modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        /* modal 内容框 */
+        .modal-content {
+            background-color: #fefefe;
+            margin: auto;
+            padding: 20px;
+            border-radius: 20px;
+            border: 10px solid #888;
+            width: 100%;
+            max-width: 700px;
+            min-height: 500px;
+            position: relative;
+            z-index: 999;
+        }
+
+        .modal-content button{
+            font-size: 34px;
+            width: 250px;
+            margin-right: 80px;
+            margin-bottom: 30px;
+            border: transparent;
+        }
+        .modal-button-list{
+            margin-top: 60px;
+            margin-left: 30px;
+        }
+
+        /* 关闭按钮 */
+        .close {
+            position: absolute;
+            top: 0;
+            right: 0;
+            color: #aaa;
+            font-size: 26px;
+            font-weight: bold;
+            padding: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 鼠标悬浮时变成手型 */
+        .close:hover,
+        .close:focus {
+            color: black;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        .blink-animation {
+            animation: blink 1s infinite;
+        }
+
+
+    </style>
+</head>
+<?php
+require_once('./common.php');
+$gameData = getGameData();
+if (empty($gameData['role'])) {
+    echo "还没有游戏建立";
+    exit;
+}
+$gameId = $gameData['id'];
+$roleData = $gameData['role'];
+
+// 统计每个角色的数量
+$roleCounts = array();
+$inGamePlayer = '';
+$index = 1;
+foreach ($roleData as $player) {
+    $role = $player["role"];
+    if (isset($roleCounts[$role])) {
+        $roleCounts[$role]++;
+    } else {
+        $roleCounts[$role] = 1;
+    }
+    $inGamePlayer .= '<div class="player-box"><span class="fa-stack fa-1x">
+  <i class="fas fa-user fa-stack-1x "></i>
+  <span class="fa-stack-1x" style="color: #000;left:24px">' . $index . '</span><span class="player-box-name fa-stack-1x" id="player-box-' . $index . '"></span></span></div>';
+
+
+//</span><span class="player-box-number">' . $index . '号 </span><span class="player-box-name" id="player-box-' . $index . '"></span></div>';
+    $index++;
+}
+?>
+
+<body>
+<div class="container">
+    <div id="top-bar">
+        <a href="./" target="_self" class="btn primary-btn" id="quit">退出房间</a>
+        <!--        <a href="./" target="_self" class="btn primary-btn" id="quit"><i class="fa-solid fa-arrow-right-from-bracket"></i> 退出</a>-->
+        <a href="./" class="btn primary-btn" id="check-death" style="display: none">公布死者</a>
+<!--        <button id="open-modal" class="btn primary-btn">菜单</button>-->
+
+
+        <div id="game-roles">
+            <?php
+            echo "游戏配置: ";
+            foreach ($roleCounts as $role => $count) {
+                echo "$role&times;$count ";
+            }
+            ?>
+        </div>
+        <div id="my-modal" class="modal">
+            <div class="modal-content">
+                <span class="close">关闭<span style="font-size: 40px">&times;</span></span>
+                <div class="modal-button-list">
+                    <button class="btn">公布死者</button>
+                    <button class="btn">查看全部信息</button>
+                    <button class="btn">刷新游戏</button>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    <div id="player-bar">
+        <div id="player-info"></div>
+        <div id="in-game-players"><?php echo $inGamePlayer; ?></div>
+    </div>
+
+    <div id="message-bar">
+        <div id="time"></div>
+        <div id="message" class="breathing-text"></div>
+    </div>
+
+    <div id="board"></div>
+</div>
+<script>
+    // 从localStorage中读取玩家号码和角色信息
+    var number = localStorage.getItem('playerNumber');
+    var role = localStorage.getItem('playerRole');
+    var name = localStorage.getItem('playerName');
+    var key = localStorage.getItem('playerKey');
+    var gameId = localStorage.getItem('gameId');
+    const wolfRoles = ['狼人', '狼美人', '白狼王', '黑狼王'];
+
+    // 将玩家号码和角色信息显示在页面上
+    if (number && role && key && gameId) {
+        //document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<span id="player-info-role" class="animate-load">【${role}】</span>`;
+         document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<button  id="show-role"  class="blink-animation btn">查看身份</button> <span id="player-info-role"  style="display: none;"><strong>【${role}】</strong>(3秒后隐藏)</span>`;
+    } else {
+        document.getElementById('player-info').innerHTML = '你还没有选号码，请退出';
+    }
+
+    const showRoleButton = document.getElementById('show-role');
+    const playerInfoRole = document.getElementById('player-info-role');
+
+    showRoleButton.addEventListener('click',  (event) => {
+        event.preventDefault();
+        // 显示角色信息
+        playerInfoRole.style.display = 'inline'; // 或者 'block', 具体取决于你的布局需求
+
+        // 延迟3秒后隐藏角色信息
+        setTimeout(function() {
+            playerInfoRole.style.display = 'none';
+        }, 3000);
+        // 移除闪烁动画类
+        showRoleButton.classList.remove('blink-animation');
+    });
+
+    // document.querySelector('#show-role').addEventListener('click', (event) => {
+    //     event.preventDefault();
+    //     const myDiv = document.getElementById("player-info-role");
+    //     myDiv.classList.remove("animate");
+    //     void myDiv.offsetWidth; // 强制重新渲染
+    //     myDiv.classList.add("animate");
+    // });
+
+    function getMessage() {
+        fetch(`action.php?name=game_data&game_id=${gameId}&player_number=${number}&key=${key}`)
+            .then(response => response.json())
+            .then(data => {
+                if (data.error) {
+                    document.getElementById('player-info').innerHTML = data.error;
+                    clearInterval(gameDataTimer);
+                    const confirmed = window.confirm(data.error);
+                    if (confirmed) {
+                        window.location.href = "./";
+                    }
+                    return;
+                }
+
+                document.getElementById('message').innerHTML = data.message;
+                document.getElementById('time').innerHTML = data.time;
+
+                const playerBar = document.getElementById("player-bar");
+             /*   if (wolfRoles.includes(role)) {
+                    if (data.status === 2) {
+                        if (playerBar.style.display !== 'none') {
+                            document.getElementById('message').classList.remove("breathing-text");
+                            playerBar.style.display = 'none';
+                        }
+                    } else {
+                        if (playerBar.style.display === 'none') {
+                            document.getElementById('message').classList.add("breathing-text");
+                            playerBar.style.display = 'block';
+                        }
+                    }
+                }*/
+
+
+                if (data.status == 6) {
+                    const element = document.getElementById("wolf-board-iframe");
+                    if (element) {
+                        element.remove();
+                    }
+                }
+
+                if (data.status == 99) {
+                    const element = document.getElementById("check-death");
+                    if (element.style.display == 'none') {
+                        element.style.display = 'block';
+                    }
+                }
+
+                // document.getElementById('in-game-players').innerHTML = data.players;
+
+
+                data.players.forEach(item => {
+                    document.getElementById('player-box-' + item.number).innerHTML = item.name;
+                });
+
+
+
+
+            })
+            .catch(error => console.error(error));
+    }
+
+    // const
+    document.getElementById('check-death').addEventListener('click', (event) => {
+        // 取消默认行为
+        event.preventDefault();
+
+        // 弹出对话框获取密码
+        const password = prompt('警长竞选结束才能公布死者. 确定请输入密码');
+
+        if (password !== null) {
+            fetch('./action.php?name=check_death&password=' + password)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert('密码错误');
+                        return;
+                    }
+                    if (data.message) {
+                        window.alert(data.message);
+                    }
+                })
+        }
+
+    });
+
+    // 获取 modal 元素和按钮元素
+    var modal = document.getElementById("my-modal");
+   // var btn = document.getElementById("open-modal");
+
+    // 获取关闭按钮元素
+    var closeBtn = document.getElementsByClassName("close")[0];
+
+    // 点击按钮时打开 modal
+    // btn.onclick = function() {
+    //     modal.style.display = "block";
+    // }
+
+    // 点击关闭按钮或在 modal 外点击时关闭 modal
+    // window.onclick = function(event) {
+    //     if (event.target == modal) {
+    //         modal.style.display = "none";
+    //     }
+    // }
+
+    // 点击关闭按钮时关闭 modal
+    // closeBtn.onclick = function() {
+    //     modal.style.display = "none";
+    // }
+
+
+    // 每隔1秒刷新
+    const gameDataTimer = setInterval(getMessage, 1000);
+
+    if (wolfRoles.includes(role)) {
+        const iframe = document.createElement('iframe');
+        iframe.id = 'wolf-board-iframe';
+        iframe.setAttribute('src', 'board_wolf.php');
+        iframe.setAttribute('width', '800');
+        iframe.setAttribute('height', '1100');
+        iframe.style.border = "none";
+
+        // 将 iframe 添加到 board div 下面
+        document.getElementById('board').appendChild(iframe);
+    }
+    if (role == "预言家") {
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('src', 'board_yyj.php');
+        iframe.setAttribute('width', '800');
+        iframe.setAttribute('height', '800');
+        iframe.style.border = "none";
+
+        // 将 iframe 添加到 board div 下面
+        document.getElementById('board').appendChild(iframe);
+    }
+
+    if (role == "女巫") {
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('src', 'board_witch.php');
+        iframe.setAttribute('width', '800');
+        iframe.setAttribute('height', '1000');
+        iframe.style.border = "none";
+
+        // 将 iframe 添加到 board div 下面
+        document.getElementById('board').appendChild(iframe);
+    }
+
+    if (role == "猎人") {
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('src', 'board_hunter.php');
+        iframe.setAttribute('width', '800');
+        iframe.setAttribute('height', '800');
+        iframe.style.border = "none";
+
+        // 将 iframe 添加到 board div 下面
+        document.getElementById('board').appendChild(iframe);
+    }
+
+    if (role == "黑狼王") {
+        const iframe = document.createElement('iframe');
+        iframe.setAttribute('src', 'board_blackwolf.php');
+        iframe.setAttribute('width', '800');
+        iframe.setAttribute('height', '800');
+        iframe.style.border = "none";
+
+        // 将 iframe 添加到 board div 下面
+        document.getElementById('board').appendChild(iframe);
+    }
+</script>
+</body>
+
+</html>

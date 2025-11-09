@@ -1,0 +1,13 @@
+[05-Aug-2023 21:10:50 Australia/Sydney] PHP Notice:  Undefined index: kill in /home/ulwxwspes95g/public_html/wolf/action.php on line 215
+[03-Feb-2024 16:41:14 Australia/Sydney] PHP Notice:  Undefined variable: name in /home/ulwxwspes95g/public_html/wolf/action.php on line 162
+[03-Feb-2024 22:01:45 Australia/Sydney] PHP Notice:  Trying to access array offset on value of type null in /home/ulwxwspes95g/public_html/wolf/action.php on line 653
+[10-Feb-2024 21:50:25 Australia/Sydney] PHP Notice:  Undefined index: kill in /home/ulwxwspes95g/public_html/wolf/action.php on line 215
+[10-Feb-2024 21:50:42 Australia/Sydney] PHP Notice:  Undefined index: kill in /home/ulwxwspes95g/public_html/wolf/action.php on line 215
+[10-Feb-2024 23:46:26 Australia/Sydney] PHP Notice:  Undefined index: kill in /home/ulwxwspes95g/public_html/wolf/action.php on line 215
+[05-Sep-2025 20:15:01 Australia/Sydney] PHP Notice:  Undefined index: status in /home/ulwxwspes95g/public_html/wolf/common.php on line 52
+[06-Sep-2025 00:40:38 Australia/Sydney] PHP Notice:  Trying to access array offset on value of type null in /home/ulwxwspes95g/public_html/wolf/action.php on line 115
+[06-Sep-2025 00:40:38 Australia/Sydney] PHP Warning:  Invalid argument supplied for foreach() in /home/ulwxwspes95g/public_html/wolf/action.php on line 119
+[06-Sep-2025 00:40:38 Australia/Sydney] PHP Warning:  mt_rand(): max(-1) is smaller than min(0) in /home/ulwxwspes95g/public_html/wolf/action.php on line 135
+[06-Sep-2025 00:40:38 Australia/Sydney] PHP Notice:  Undefined offset: 0 in /home/ulwxwspes95g/public_html/wolf/action.php on line 136
+[31-Oct-2025 20:37:37 Australia/Sydney] PHP Notice:  Trying to access array offset on value of type null in /home/ulwxwspes95g/public_html/wolf/action.php on line 653
+[31-Oct-2025 23:04:06 Australia/Sydney] PHP Notice:  Trying to access array offset on value of type null in /home/ulwxwspes95g/public_html/wolf/action.php on line 653

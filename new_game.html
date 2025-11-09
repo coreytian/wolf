@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
+          integrity="sha512-7SvPcrlOJ7ey%2BQ4d9tO4ZAbKpOYz4f0lL7ksIrG3Ih0KfleK77JdTh7pyu0gBfz7VJtaKygRQhcv/sJQAzRIA=="
+          crossorigin="anonymous" referrerpolicy="no-referrer"/>
+
+    <title>狼人杀发牌</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #F5F5F5;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 600px;
+            min-height: 600px;
+            margin: 0 auto;
+            padding: 30px 0 30px 30px;
+            background-color: #FFFFFF;
+            box-shadow: 0px 0px 20px rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 0;
+        }
+
+        label {
+            display: inline-block;
+            margin: 10px 0;
+            font-weight: bold;
+            width: 60px;
+        }
+
+        input[type="number"] {
+            padding: 5px;
+            border-radius: 5px;
+            border: 1px solid #CCCCCC;
+            width: 40px;
+            font-size: 16px;
+            text-align: center;
+            margin-right: 40px;
+        }
+
+        /*input[type="submit"] {*/
+        /*    display: block;*/
+        /*    margin: 20px auto 0;*/
+        /*    padding: 10px 20px;*/
+        /*    border-radius: 5px;*/
+        /*    background-color: #1E90FF;*/
+        /*    color: #FFFFFF;*/
+        /*    font-size: 16px;*/
+        /*    border: none;*/
+        /*    cursor: pointer;*/
+        /*}*/
+
+        /*input[type="submit"]:hover {*/
+        /*    background-color: #0066CC;*/
+        /*}*/
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 5px;
+            border: #FFFFFF;
+            background-color: #4CAF50;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 24px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            margin-right: 40px;
+        }
+
+        .btn:hover {
+            background-color: #3e8e41;
+        }
+
+        /* 首选项按钮样式 */
+        .primary-btn {
+            font-size: 24px;
+            background-color: #008CBA;
+        }
+
+        .primary-btn:hover {
+            background-color: #00688B;
+        }
+
+        .success-icon {
+            display: inline-block;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background-color: #5cb85c;
+            color: white;
+            text-align: center;
+            line-height: 42px;
+            /*vertical-align: middle;*/
+        }
+        #create_success {
+            text-align: center;
+            font-size: 30px;
+            margin-top: 80px;
+        }
+        #create_form{
+            padding: 0 10px;
+        }
+
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <div id="create_success" style="display: none;">
+        <div id="create_message">游戏创建成功 <span class="success-icon"><i class="fas fa-check"></i> </span></div>
+        <br><br><br>
+        <a class="btn primary-btn" href="./board_pick_number.php">进入游戏</a><br>
+        <a class="btn primary-btn" href="./">回主菜单</a>
+    </div>
+    <div id="create_form">
+        <h1>狼人杀发牌</h1>
+        <p>请选择每个身份的数量</p>
+        <form action="./action.php?name=create_game">
+            <label for="wolf_num">狼人</label>
+            <input type="number" id="wolf_num" name="wolf_num" min="0" max="10">
+
+            <label for="villager_num">村民</label>
+            <input type="number" id="villager_num" name="villager_num" min="0" max="10"><br>
+
+            <label for="prophet_num">预言家</label>
+            <input type="number" id="prophet_num" name="prophet_num" min="0" max="10">
+
+            <label for="witch_num">女巫</label>
+            <input type="number" id="witch_num" name="witch_num" min="0" max="10"><br>
+
+            <label for="hunter_num">猎人</label>
+            <input type="number" id="hunter_num" name="hunter_num" min="0" max="10">
+
+            <label for="fool_num">白痴</label>
+            <input type="number" id="fool_num" name="fool_num" min="0" max="10"><br>
+
+            <label for="hunzi_num">混子<span style="color: red;font-size: 8pt;vertical-align: top;">NEW</span></label>
+            <input type="number" id="hunzi_num" name="hunzi_num" min="0" max="10">
+
+            <label for="knight_num">骑士</label>
+            <input type="number" id="knight_num" name="knight_num" min="0" max="10"><br>
+
+            <label for="white_wolf_num">白狼王</label>
+            <input type="number" id="white_wolf_num" name="white_wolf_num" min="0" max="10">
+
+            <label for="black_wolf_num">黑狼王</label>
+            <input type="number" id="black_wolf_num" name="black_wolf_num" min="0" max="10"><br>
+
+            <label for="custom_num">自定义</label>
+            <input type="number" id="custom_num" name="custom_num" min="0" max="10"><br><br>
+
+            <label for="witch_self" style="width: auto">女巫可自救</label>
+            <input type="checkbox" id="witch_self" name="witch_self">
+
+            <input type="hidden" name="name" value="create_game">
+            <br><br><br><br>
+<!--            <input class="btn" type="submit" value="确定">-->
+
+            <a class="btn" href="./" id="submit">确定</a>
+            <a class="btn primary-btn" href="./">返回</a>
+        </form>
+    </div>
+
+</div>
+</body>
+<script>
+    const form = document.querySelector('form');
+    const submitBtn = document.getElementById('submit');
+
+    submitBtn.addEventListener('click', (event) => {
+        // 取消默认行为
+        event.preventDefault();
+
+        // 弹出对话框获取密码
+        const password = prompt('请输入密码');
+
+        if (password !== null) {
+            // 创建表单数据，并添加密码
+            const formData = new FormData(form);
+            formData.append('password', password);
+
+            // 发送POST请求
+            fetch('./action.php?name=create_game', {
+                method: 'POST',
+                body: new URLSearchParams(formData)
+            })
+                .then(response => response.json())
+                .then(data => {
+                    if (data.error) {
+                        alert('密码错误');
+                        return;
+                    }
+                    document.getElementById('create_success').style.display = 'block';
+                    document.getElementById('create_form').style.display = 'none';
+                })
+                .catch(error => {
+                    // 处理错误
+                });
+        }
+
+    });
+</script>
+</html>
