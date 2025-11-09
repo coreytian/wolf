@@ -422,6 +422,14 @@ function nextStep($status)
             }
         }
 
+        if ($nextStep == 7) {
+            if (isset($roleData['混子'])) {
+                return $nextStep;
+            } else {
+                return nextStep($nextStep);
+            }
+        }
+
     } else {
         $nextStep = 99;
     }
