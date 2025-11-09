@@ -50,7 +50,7 @@
         }
 
         #quit {
-            float: left;
+            float: right;
             /*margin: 10px 30px 10px 10px;*/
         }
 
@@ -273,37 +273,36 @@
         }
 
         .modal-content button{
-            font-size: 34px;
-            width: 250px;
+            font-size: 50px;
+            width: 350px;
             margin-right: 80px;
             margin-bottom: 30px;
             border: transparent;
         }
-        .modal-button-list{
+        .modal-button-list {
             margin-top: 60px;
-            margin-left: 30px;
+            display: flex;
+            flex-wrap: wrap;              /* 多行按钮自动换行 */
+            justify-content: center;      /* 水平居中 */
+            align-items: center;          /* 垂直居中 */
+            gap: 30px 80px;               /* 按钮之间的间距（上下30px，左右80px） */
         }
 
         /* 关闭按钮 */
         .close {
             position: absolute;
-            top: 0;
-            right: 0;
-            color: #aaa;
-            font-size: 26px;
+            top: 10px;
+            right: 35px;
+            font-size: 98px;
             font-weight: bold;
-            padding: 10px;
+            color: #666;
             cursor: pointer;
-            display: flex;
-            align-items: center;
+            transition: all 0.2s ease;
         }
 
-        /* 鼠标悬浮时变成手型 */
-        .close:hover,
-        .close:focus {
-            color: black;
-            text-decoration: none;
-            cursor: pointer;
+        .close:hover {
+            color: #ff4d4f;
+            transform: scale(1.2);
         }
 
         @keyframes blink {
@@ -316,6 +315,10 @@
             animation: blink 1s infinite;
         }
 
+        /* 菜单按钮 ≡ */
+        #open-modal::before {
+            content: "\2630"; /* Unicode 三条横线（汉堡菜单） */
+        }
 
     </style>
 </head>
@@ -356,7 +359,7 @@ foreach ($roleData as $player) {
         <a href="./" target="_self" class="btn primary-btn" id="quit">退出</a>
         <!--        <a href="./" target="_self" class="btn primary-btn" id="quit"><i class="fa-solid fa-arrow-right-from-bracket"></i> 退出</a>-->
 <!--        <a href="./" class="btn primary-btn" id="check-death" style="">公布死者</a>-->
-        <a id="open-modal" class="btn primary-btn">菜单</a>
+        <a id="open-modal" class="btn primary-btn"></a>
 
 
         <div id="game-roles">
@@ -369,7 +372,7 @@ foreach ($roleData as $player) {
         </div>
         <div id="menu-modal" class="modal">
             <div class="modal-content">
-                <span class="close">关闭<span style="font-size: 40px">&times;</span></span>
+                <span class="close">×</span>
                 <div class="modal-button-list">
                     <button class="btn" id="check-death">公布死者</button>
                     <button class="btn" id="random-pick">随机发言顺序</button>

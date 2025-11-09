@@ -595,7 +595,7 @@ function messageAll($gameData)
         if ($diff_in_seconds > 8) {
             updateStatus(2);
         }
-        return createMessage('游戏开始 天黑请闭眼');
+        return createMessage('游戏开始 天黑请闭眼 <br> 请播放背景音乐 <br> 每个人假装一直点手机');
     }
 
     if ($status == '2') {
@@ -623,7 +623,7 @@ function messageAll($gameData)
     }
 
     if ($status == '99') {
-        return createMessage('天亮请睁眼!');
+        return createMessage('天亮请睁眼!<br>准备竞选警长');
     }
 
     if ($status == '101') {
