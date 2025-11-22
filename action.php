@@ -546,7 +546,7 @@ function create_game()
 
         } else {
             $selected = array_slice($numbers, 0, 1);
-            $jobs = ["音响师"];
+            $jobs = ["主持人"];
         }
         $mapping = array_combine($selected, $jobs);
 
@@ -616,7 +616,7 @@ function messageAll($gameData)
         if ($diff_in_seconds > 8) {
             updateStatus(2);
         }
-        return createMessage('游戏开始 天黑请闭眼 <br> 请播放背景音乐 <br> 每个人假装一直点手机');
+        return createMessage('游戏开始 天黑请闭眼');
     }
 
     if ($status == '2') {

@@ -207,6 +207,18 @@
             justify-content: center;/* 水平居中（可选） */
         }
 
+        #board-host {
+            display: none;
+            min-height: 160px;
+            font-size: 25pt;
+            font-weight: bold;
+            text-align: center;
+            color: #fff;
+            background: #008CBA;
+            align-items: center;    /* 垂直居中 */
+            justify-content: center;/* 水平居中（可选） */
+        }
+
         #musicSelector{
             font-size: 25pt;
             font-weight: bold;
@@ -419,13 +431,81 @@ foreach ($roleData as $player) {
         <div id="in-game-players"><?php echo $inGamePlayer; ?></div>
     </div>
     <div id="board-2"></div>
+    <div id="board-host">
+        你是主持人,负责安排上警,投票计票,发言顺序,查看死者等工作
+    </div>
+
+
     <div id="message-bar">
         <div id="time"></div>
         <div id="message" class="breathing-text"></div>
     </div>
 
     <div id="board"></div>
-</div>
+
+    <div id="popup" style="display:none;">
+        <div id="overlay" style="
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 9999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  ">
+            <div id="popupBox" style="
+      background: linear-gradient(135deg, #ffffff, #f5f7fa);
+      padding: 25px 35px;
+      border-radius: 15px;
+      text-align: center;
+      max-width: 620px;
+    ">
+                <h3 style="font-size:35pt;margin-top: 0; color: #333;">🎉你被选为本局主持人<br>现在请调高手机音量, 点击下方按钮来启动游戏语音</h3>
+                <button id="unlock-play" style="
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 20px 40px;
+        border-radius: 18px;
+        cursor: pointer;
+        font-size: 45px;
+      ">▶️ 播放并启动语音</button><br><br>
+
+                <audio id="audio1" src="audio_unlock.mp3"></audio>
+                <audio id="audio2" src="audio_wolfend.mp3"></audio>
+
+<!--                <label style="display:block;margin-top:15px;color:#444;font-size:30px;">-->
+<!--                    <input type="checkbox" id="confirmCheck" style="margin-right:20px;  transform: scale(2.5);">  是的,我已经播放了语音-->
+<!--                </label>-->
+
+                <div style="margin-top:15px;">
+                    <button id="okBtn" style="
+                    display: none;
+          background-color: #4CAF50;
+          color: white;
+          border: none;
+          padding: 18px 24px;
+          border-radius: 18px;
+          cursor: pointer;
+          font-size: 45px;
+          margin-bottom: 70px;
+        " class="blink-animation">确认已播放语音, 请点此按钮</button>
+
+                    <button id="disableAudioBtn" style="
+          background-color: #ccc;
+          color: #333;
+          border: none;
+          padding: 8px 20px;
+          border-radius: 8px;
+          cursor: pointer;
+          margin-left: 10px;
+          font-size: 35px;
+        ">不使用语音</button>
+                </div>
+            </div>
+        </div>
+    </div>
 <script>
     // 从localStorage中读取玩家号码和角色信息
     var number = localStorage.getItem('playerNumber');
@@ -438,6 +518,14 @@ foreach ($roleData as $player) {
     var totalNumber = <?php echo count($gameData['role']) ?>;
     const wolfRoles = ['狼人', '狼美人', '白狼王', '黑狼王'];
 
+
+    // 语音控制, 只对主持人有效
+    const audio = document.getElementById("audio1");
+    const audio2 = document.getElementById("audio2");
+    let audioHasPlayed = false; // ✅ 控制只播放一次
+    let audioUnlocked = false;
+
+
     // 将玩家号码和角色信息显示在页面上
     if (number && role && key && gameId) {
         //document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<span id="player-info-role" class="animate-load">【${role}】</span>`;
@@ -446,8 +534,10 @@ foreach ($roleData as $player) {
         document.getElementById('player-info').innerHTML = '你还没有选号码，请退出';
     }
 
+
     const showRoleButton = document.getElementById('show-role');
     const playerInfoRole = document.getElementById('player-info-role');
+
 
     showRoleButton.addEventListener('click',  (event) => {
         event.preventDefault();
@@ -493,6 +583,15 @@ foreach ($roleData as $player) {
 
                 document.getElementById('message').innerHTML = data.message;
                 document.getElementById('time').innerHTML = data.time;
+
+
+                if (job == '主持人' && data.status > 2 && audioUnlocked && !audioHasPlayed) {
+                    audioHasPlayed = true; // ✅ 播放标记
+                    audio2.currentTime = 0;
+                    audio2.play()
+                        .then(() => console.log("🔊 已播放语音"))
+                        .catch(err => console.warn("播放失败:", err));
+                }
 
                 const playerBar = document.getElementById("player-bar");
              /*   if (wolfRoles.includes(role)) {
@@ -841,9 +940,54 @@ foreach ($roleData as $player) {
 
     if (job == '主持人') {
 
-        var board = document.getElementById("board-2");
+
+        var board = document.getElementById("board-host");
         board.style.display = "flex";
-        board.innerHTML = `你是主持人,负责安排上警,投票计票,发言顺序,查看死者等工作`;
+        const popup = document.getElementById('popup');
+        const okBtn = document.getElementById('okBtn');
+        // const check = document.getElementById('confirmCheck');
+        const unlockPlayButton = document.getElementById('unlock-play');
+        const disableAudioBtn = document.getElementById('disableAudioBtn');
+
+        // 显示弹窗
+        popup.style.display = 'block';
+        document.body.style.overflow = 'hidden'; // 禁止滚动或交互
+
+        // 玩家点击后解锁播放权限
+        unlockPlayButton.addEventListener('click', () => {
+            audio2.play().then(() => {
+                setTimeout(() => {
+                    audioUnlocked = true;
+                    console.log("🎯 已等待 10 秒，音频已解锁，可在 AJAX 回调中自动播放。");
+                }, 10000);
+                okBtn.style.display='inline';
+                // if (check) {
+                //     check.checked = true;
+                //     // 如果确定按钮是根据勾选状态启用的，也可以自动触发事件
+                //     check.dispatchEvent(new Event("change"));
+                // }
+
+            }).catch(err => console.warn("音频未能解锁：", err));
+        });
+
+        // 监听checkbox状态
+        // check.addEventListener('change', () => {
+        //     okBtn.disabled = !check.checked;
+        // });
+
+        // 点击确定关闭弹窗
+        okBtn.addEventListener('click', () => {
+            popup.style.display = 'none';
+            document.body.style.overflow = ''; // 恢复滚动
+        });
+
+        // ✅ 点击 “不使用语音” 按钮
+        disableAudioBtn.addEventListener('click', () => {
+            audioUnlocked = false;
+            console.log("🔇 用户选择不使用语音。");
+            popup.style.display = 'none';
+            document.body.style.overflow = ''; // 恢复滚动
+        });
     }
 </script>
 </body>
