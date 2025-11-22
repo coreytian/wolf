@@ -156,6 +156,7 @@ $gameId = $gameData['id'];
                 const role = data.role;
                 const gameId = data.gameId;
                 const key = data.key;
+                const job = data.job;
 
                 // 将信息存储到 localStorage 中
                 localStorage.setItem("playerNumber", number);
@@ -163,6 +164,7 @@ $gameId = $gameData['id'];
                 localStorage.setItem("playerName", name);
                 localStorage.setItem("playerKey", key);
                 localStorage.setItem("gameId", gameId);
+                localStorage.setItem("playerJob", job);
 
 
                 // 显示号码和角色
@@ -214,6 +216,7 @@ $gameId = $gameData['id'];
             localStorage.removeItem("playerInfo");
             localStorage.removeItem("randomPick");
             localStorage.removeItem("randomDirection");
+            localStorage.removeItem("playerJob");
         }
         const playerName = localStorage.getItem("playerName");
         if (playerName) {

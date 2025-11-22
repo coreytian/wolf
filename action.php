@@ -52,13 +52,14 @@ if ($_REQUEST['name'] == 'pick_number') {
         if ($item['number'] == $number) {
             if ($item['name'] === '') {
                 $role = $item['role'];
+                $job = $item['job'];
                 $item['name'] = $name;
                 $item['ip'] = $client_ip;
                 $key = uniqid($number . '_');
                 $item['key'] = $key;
 
                 saveGameData($gameData);
-                returnJson(['role' => $role, 'gameId' => $gameData['id'], 'key' => $key]);
+                returnJson(['role' => $role, 'gameId' => $gameData['id'], 'key' => $key, 'job' => $job]);
             } else {
                 returnJson(['error' => $number . '号已经被人选定']);
             }
@@ -89,7 +90,7 @@ if ($_REQUEST['name'] == 'game_data') {
 //    }, '');
 
     $data['players'] = array_map(function($item){
-        return ['number' =>  $item['number'], 'name' => $item['name']];
+        return ['number' =>  $item['number'], 'name' => $item['name'], 'job' => $item['job']];
     }, $gameData['role'] );
 
     //检查所有玩家是否进游戏
@@ -535,15 +536,35 @@ function create_game()
 
         shuffle($roles);
 
-        if (isset($_REQUEST['id']) && $roles[($_REQUEST['id'] - 1)] == "狼人") {
-            create_game();
-            exit();
+
+        // assign jobs
+        $numbers = range(1, $total_num);
+        shuffle($numbers);
+        if ($total_num > 1) {
+            $selected = array_slice($numbers, 0, 2);
+            $jobs = ["主持人","音响师"];
+
+        } else {
+            $selected = array_slice($numbers, 0, 1);
+            $jobs = ["音响师"];
         }
+        $mapping = array_combine($selected, $jobs);
+
+        $jobResult = [];
+        for ($i = 1; $i <= $total_num; $i++) {
+            $jobResult[$i] = $mapping[$i] ?? "";
+        }
+
+
+        /*        if (isset($_REQUEST['id']) && $roles[($_REQUEST['id'] - 1)] == "狼人") {
+                    create_game();
+                    exit();
+                }*/
 
 
         $roleData = array();
         for ($i = 1; $i <= $total_num; $i++) {
-            $roleData[] = array("number" => $i, "role" => $roles[$i - 1], "name" => "", "ip" => "", "in-game" => "");
+            $roleData[] = array("number" => $i, "role" => $roles[$i - 1], "name" => "", "ip" => "", "in-game" => "", "job" => $jobResult[$i]);
         }
 
         $gameData = GAME_INFO;

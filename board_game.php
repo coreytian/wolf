@@ -65,7 +65,7 @@
         }
 
         #player-bar {
-            padding: 15px 30px 30px;
+            padding: 5px 30px 30px;
             background: #ddd;
         }
 
@@ -73,7 +73,7 @@
         #player-info {
             clear: both;
             font-size: 45px;
-            margin: 0 0 30px;
+            margin: 0 0 10px;
         }
 
         #show-role {
@@ -116,6 +116,14 @@
             100% {
                 opacity: 1;
             }
+        }
+
+        #jobs {
+            font-size: 23px;
+            font-weight: bold;
+            color: #4CAF50;
+            padding-left: 10px;
+            padding-bottom: 5px;
         }
 
 
@@ -185,6 +193,23 @@
         #board {
             text-align: center;
             padding-left: 40px;
+        }
+
+        #board-2 {
+            display: none;
+            min-height: 160px;
+            font-size: 25pt;
+            font-weight: bold;
+            text-align: center;
+            color: #fff;
+            background: #008CBA;
+            align-items: center;    /* 垂直居中 */
+            justify-content: center;/* 水平居中（可选） */
+        }
+
+        #musicSelector{
+            font-size: 25pt;
+            font-weight: bold;
         }
 
         .breathing-text {
@@ -336,6 +361,7 @@ $roleData = $gameData['role'];
 $roleCounts = array();
 $inGamePlayer = '';
 $index = 1;
+$jobs = '';
 foreach ($roleData as $player) {
     $role = $player["role"];
     if (isset($roleCounts[$role])) {
@@ -347,6 +373,9 @@ foreach ($roleData as $player) {
   <i class="fas fa-user fa-stack-1x "></i>
   <span class="fa-stack-1x" style="color: #000;left:24px">' . $index . '</span><span class="player-box-name fa-stack-1x" id="player-box-' . $index . '"></span></span></div>';
 
+    if($player["job"]){
+        $jobs .= $player["job"] . ': ' . $player["number"] . '号 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;';
+    }
 
 //</span><span class="player-box-number">' . $index . '号 </span><span class="player-box-name" id="player-box-' . $index . '"></span></div>';
     $index++;
@@ -386,9 +415,10 @@ foreach ($roleData as $player) {
     </div>
     <div id="player-bar">
         <div id="player-info"></div>
+        <div id="jobs"><?php echo $jobs; ?></div>
         <div id="in-game-players"><?php echo $inGamePlayer; ?></div>
     </div>
-
+    <div id="board-2"></div>
     <div id="message-bar">
         <div id="time"></div>
         <div id="message" class="breathing-text"></div>
@@ -404,6 +434,8 @@ foreach ($roleData as $player) {
     var name = localStorage.getItem('playerName');
     var key = localStorage.getItem('playerKey');
     var gameId = localStorage.getItem('gameId');
+    var job = localStorage.getItem('playerJob');
+    var totalNumber = <?php echo count($gameData['role']) ?>;
     const wolfRoles = ['狼人', '狼美人', '白狼王', '黑狼王'];
 
     // 将玩家号码和角色信息显示在页面上
@@ -542,7 +574,7 @@ foreach ($roleData as $player) {
             return;
         }
 
-        const total =  <?php echo count($gameData['role']) ?>;
+        const total =  totalNumber;
 
         // 弹出确认框
         const confirmed = confirm(`确定要随机选择发言顺序?每人每局限用一次`);
@@ -677,6 +709,141 @@ foreach ($roleData as $player) {
 
         // 将 iframe 添加到 board div 下面
         document.getElementById('board').appendChild(iframe);
+    }
+
+    if (job == '音响师') {
+        const board = document.getElementById("board-2");
+        board.style.display = "flex"; // 显示区域
+
+        // 音乐选项与对应 YouTube 视频
+        playlist = {
+            "👻狼人杀音乐 - 恐怖": "https://www.youtube.com/embed/mUgTC3slTMs?autoplay=1&loop=1&playlist=mUgTC3slTMs",
+            "🕵️‍♂️狼人杀音乐 - 悬疑": "https://www.youtube.com/embed/D1PH_Y8Xn4g?autoplay=1&loop=1&playlist=D1PH_Y8Xn4g",
+            "👽狼人杀音乐 - 诡异": "https://www.youtube.com/embed/11tafy4pAm0?autoplay=1&loop=1&playlist=11tafy4pAm0",
+            "名侦探柯南 主题曲": "https://www.youtube.com/embed/FjFU9QHdx1g?autoplay=1&loop=1&playlist=FjFU9QHdx1g",
+            "剧本杀 轻音乐": "https://www.youtube.com/embed/X6Zp1itEBWM?autoplay=1&loop=1&playlist=X6Zp1itEBWM",
+            "🍄超级马里奥": "https://www.youtube.com/embed/_9bB7r0M9kg?autoplay=1&loop=1&playlist=_9bB7r0M9kg",
+            "三国杀 背景音乐": "https://www.youtube.com/embed/_hBLbqRoQK0?autoplay=1&loop=1&playlist=_hBLbqRoQK0",
+            "夜的第七章 周杰伦": "https://www.youtube.com/embed/vWcbCFKcUhs?autoplay=1&loop=1&playlist=vWcbCFKcUhs",
+            "K-POP DEMON HUNTERS": "https://www.youtube.com/embed/JaM-fXm3DTA?autoplay=1&loop=1&playlist=JaM-fXm3DTA",
+            "凤凰传奇": "https://www.youtube.com/embed/gViZfCKQ1Kw?autoplay=1&loop=1&playlist=gViZfCKQ1Kw",
+            "粤语歌": "https://www.youtube.com/embed/yvqOmCmfpYc?autoplay=1&loop=1&playlist=yvqOmCmfpYc",
+            "Taylor Swift - Shake It Off": "https://www.youtube.com/embed/nfWlot6h_JM?autoplay=1&loop=1&playlist=nfWlot6h_JM",
+            "Baby Shark Doo Doo Doo": "https://www.youtube.com/embed/4bMOTTJqGgM?autoplay=1&loop=1&playlist=4bMOTTJqGgM",
+            "抖音神曲2025": "https://www.youtube.com/embed/Q8HIEVVFHx8?autoplay=1&loop=1&playlist=Q8HIEVVFHx8",
+            "TikTok Songs 2025": "https://www.youtube.com/embed/Kz2llY-pnbE?autoplay=1&loop=1&playlist=Kz2llY-pnbE",
+            "Shakira - Zootopia 2": "https://www.youtube.com/embed/Xry6B0I3pT8?autoplay=1&loop=1&playlist=Xry6B0I3pT8",
+            "🎄圣诞歌曲": "https://www.youtube.com/embed/dfTCObc5BuE?autoplay=1&loop=1&playlist=dfTCObc5BuE",
+            "😀纯音乐 - Happy": "https://www.youtube.com/embed/I35paFqFOPk?autoplay=1&loop=1&playlist=I35paFqFOPk",
+            "纯音乐 - 欢乐": "https://www.youtube.com/embed/mmqS75jUhW8?autoplay=1&loop=1&playlist=mmqS75jUhW8",
+            "运动音乐": "https://www.youtube.com/embed/tJYLSNYGM7I?autoplay=1&loop=1&playlist=tJYLSNYGM7I",
+            "🧸纯音乐 - 儿童游戏": "https://www.youtube.com/embed/XcnqrAz9YM4?autoplay=1&loop=1&playlist=XcnqrAz9YM4",
+            "音乐 重金属": "https://www.youtube.com/embed/eh87FoETejw?autoplay=1&loop=1&playlist=eh87FoETejw",
+            "世界古典音乐钢琴": "https://www.youtube.com/embed/YP2Yta2wFIM?autoplay=1&loop=1&playlist=YP2Yta2wFIM",
+            "中国古典音乐": "https://www.youtube.com/embed/4JZMqUDZdZw?autoplay=1&loop=1&playlist=4JZMqUDZdZw",
+            "90年代经典老歌": "https://www.youtube.com/embed/ZlaoDL_7VNc?autoplay=1&loop=1&playlist=ZlaoDL_7VNc",
+            "Chill Music": "https://www.youtube.com/embed/IuzD5J87QFc?autoplay=1&loop=1&playlist=IuzD5J87QFc",
+        };
+
+        const keys = Object.keys(playlist);
+
+        // 洗牌打乱顺序（直接写在这里）
+        for (let i = keys.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [keys[i], keys[j]] = [keys[j], keys[i]];
+        }
+
+        // 按打乱后的顺序生成新的 playlist 对象
+        const shuffledPlaylist = {};
+        keys.forEach(k => shuffledPlaylist[k] = playlist[k]);
+
+        // 用 shuffledPlaylist 替代 playlist
+        playlist = shuffledPlaylist;
+
+
+        // 获取所有视频地址
+        const videoList = Object.values(playlist);
+
+        // 随机选一个视频作为默认播放
+        const randomIndex = Math.floor(Math.random() * videoList.length);
+        const defaultVideo = videoList[randomIndex];
+
+        // 生成下拉菜单 HTML
+        let optionsHTML = '<option value="">🎵 请选择你的音乐 🎶</option>';
+        optionsHTML += '<option value="random">🎲 随机播放</option>';
+        for (let name in playlist) {
+            optionsHTML += `<option value="${playlist[name]}">${name}</option>`;
+        }
+
+        // 插入说明文字和播放器
+        board.innerHTML = `
+  <div style="
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+  ">
+    <!-- 左侧区域 -->
+    <div style="
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 120px;
+      padding-top: 15px;
+    ">
+      <p style="margin: 0 0 10px 0;">你是本局音响师 🎧 负责每晚播放音乐 → </p>
+      <select id="musicSelector">
+        ${optionsHTML}
+      </select>
+    </div>
+
+    <!-- 右侧播放器 -->
+    <div id="videoContainer">
+      <iframe width="240" height="160"
+        src="${defaultVideo}"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </div>
+`;
+
+        // 监听下拉变化
+        document.getElementById("musicSelector").addEventListener("change", function() {
+            const value = this.value;
+            const container = document.getElementById("videoContainer");
+            let videoURL = "";
+
+            if (value === "random") {
+                const randomVideo = videoList[Math.floor(Math.random() * videoList.length)];
+                videoURL = `${randomVideo}`;
+            } else if (value) {
+                videoURL = `${value}`;
+            }
+
+            if (videoURL) {
+                container.innerHTML = `
+          <iframe width="240" height="160"
+            src="${videoURL}"
+            title="YouTube video player"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        `;
+            } else {
+                container.innerHTML = "";
+            }
+        });
+    }
+
+    if (job == '主持人') {
+
+        var board = document.getElementById("board-2");
+        board.style.display = "flex";
+        board.innerHTML = `你是主持人,负责安排上警,投票计票,发言顺序,查看死者等工作`;
     }
 </script>
 </body>
