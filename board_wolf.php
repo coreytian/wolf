@@ -38,6 +38,18 @@
         #chat-form button{
             font-size: 40px;
         }
+
+        /* highlight animation for input when quick text is appended */
+        @keyframes inputFlash {
+            0% { box-shadow: 0 0 0 rgba(255,215,0,0); }
+            25% { box-shadow: 0 0 12px 4px rgba(255,215,0,0.95); }
+            100% { box-shadow: 0 0 0 rgba(255,215,0,0); }
+        }
+        .highlight {
+            animation: inputFlash 800ms ease-in-out;
+            border-radius: 6px;
+        }
+
     </style>
 </head>
 
@@ -70,12 +82,32 @@ $gameData = getGameData()['role'];
     </div>
 
     <div id="chat-container">
+
+        <div id="chat-messages" style="white-space: pre-wrap;">狼人们, 请在这里商量一个好战术吧</div>
         <form id="chat-form">
             <input type="text" id="message-input">
             <button type="submit">发送聊天</button>
-        </form>
-        <div id="chat-messages" style="white-space: pre-wrap;"></div>
+            <button type="button" id="clear-btn">清除</button>
+            <div id="quick-buttons" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" class="quick-btn" data-text="大家好">大家好</button>
+                <button type="button" class="quick-btn" data-text="哈哈哈哈">哈哈哈哈</button>
+                <button type="button" class="quick-btn" data-text="我同意">我同意</button>
+                <button type="button" class="quick-btn" data-text="不好">不好</button>
+                <button type="button" class="quick-btn" data-text="谁跳?">谁跳?</button>
+                <button type="button" class="quick-btn" data-text="我跳吧">我跳吧</button>
+                <button type="button" class="quick-btn" data-text="我不跳">我不跳</button>
+                <button type="button" class="quick-btn" data-text="我冲锋">我冲锋</button>
+                <button type="button" class="quick-btn" data-text="我倒钩">我倒钩</button>
+                <button type="button" class="quick-btn" data-text="我见机行事">我见机行事</button>
+                <button type="button" class="quick-btn" data-text="刀谁?">刀谁?</button>
+                <button type="button" class="quick-btn" data-text="大家见机行事吧">大家见机行事吧</button>
+                <button type="button" class="quick-btn" data-text="我们来商量一个好战术">我们来商量一个好战术</button>
+                <button type="button" class="quick-btn" data-text="来玩点花板子">来玩点花板子</button>
+                <button type="button" class="quick-btn" data-text="加油 小伙伴们!!💪">小伙伴们加油!!💪</button>
 
+                <!-- add more buttons as needed -->
+            </div>
+        </form>
     </div>
 </div>
 
@@ -106,6 +138,14 @@ $gameData = getGameData()['role'];
         xhr.send('message=' + encodeURIComponent(message) + '&name=send_wolf_chat&number=' + number);
 
         messageInput.value = '';
+    });
+
+    // clear button
+    document.getElementById('clear-btn').addEventListener('click', function () {
+        messageInput.value = '';
+        messageInput.focus();
+        // remove any lingering highlight
+        messageInput.classList.remove('highlight');
     });
 
     let lastHeight = chatMessages.scrollHeight;
@@ -172,6 +212,38 @@ $gameData = getGameData()['role'];
             xhr.setRequestHeader("Content-type", "application/x-www-form-urlencoded");
             xhr.send("name=wolf_end");
         }
+    });
+
+    document.getElementById('quick-buttons').addEventListener('click', function (e) {
+        const btn = e.target.closest('.quick-btn');
+        if (!btn) return;
+        const text = btn.getAttribute('data-text') || '';
+        const input = document.getElementById('message-input');
+        if (!input) return;
+
+        // add a separating space if needed
+        if (input.value && !input.value.endsWith(' ')) {
+            input.value += ' ';
+        }
+        input.value += text;
+
+        // focus and put caret at the end
+        input.focus();
+        const len = input.value.length;
+        try {
+            input.setSelectionRange(len, len);
+        } catch (err) {
+            // ignore if not supported
+        }
+
+        // trigger highlight animation (restart if already applied)
+        input.classList.remove('highlight');
+        // force reflow to allow re-adding the animation class
+        void input.offsetWidth;
+        input.classList.add('highlight');
+
+        // optional: remove class after animation completes (fallback)
+        setTimeout(() => input.classList.remove('highlight'), 900);
     });
 </script>
 </body>

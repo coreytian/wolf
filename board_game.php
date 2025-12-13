@@ -183,10 +183,35 @@
             font-size: 40px;
         }
 
+        .message-row {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap; /* will wrap on small screens */
+            margin-bottom: 10px;
+        }
+
+        /* left box (new) */
+        #message-left {
+            flex: 0 0 300px; /* fixed-ish width but can shrink */
+            min-width: 30px;
+            background: #fff;
+            color: #333;
+            text-align: center;
+            padding: 12px 16px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
+            font-size: 34px;
+        }
+
+        /* existing message becomes flexible */
         #message {
+            flex: 1 1 400px; /* take remaining space */
+            min-width: 220px;
             padding: 15px 30px 10px;
             text-align: center;
-            font-size: 90px;
+            font-size: 90px; /* keep original large size */
             font-weight: bold;
         }
 
@@ -421,7 +446,10 @@ foreach ($roleData as $player) {
     <div id="board-2"></div>
     <div id="message-bar">
         <div id="time"></div>
-        <div id="message" class="breathing-text"></div>
+        <div class="message-row">
+            <div id="message-left">💂🏻</div>
+            <div id="message" class="breathing-text"></div>
+        </div>
     </div>
 
     <div id="board"></div>

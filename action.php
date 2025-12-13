@@ -160,7 +160,7 @@ if ($_REQUEST['name'] == 'wolf_kill') {
         }
     }
 
-    $message = '<b>* 领队选择杀死 ' . $_REQUEST['number'] . '号 ' . $name  . '。</b>';
+    $message = '<b>* 🗡️ 领队选择杀 ' . $_REQUEST['number'] . '号 ' . $name  . '。</b>';
     writeChat($message);
 }
 
@@ -468,7 +468,7 @@ function writeChat($message)
 
 function clear_data()
 {
-    file_put_contents(CHAT_FILE, '');
+    file_put_contents(CHAT_FILE, '<b>🐺狼人们, 请在这里商量一个好战术!💪</b>' . PHP_EOL);
 
     saveGameData(GAME_INFO);
 
