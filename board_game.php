@@ -843,7 +843,7 @@ foreach ($roleData as $player) {
 
         var board = document.getElementById("board-2");
         board.style.display = "flex";
-        board.innerHTML = `你是主持人,负责安排上警,投票计票,发言顺序,查看死者等工作`;
+        board.innerHTML = `你是本场主持人,负责主持大局,安排大家上警,发言,投票等工作.<br>[查看死者] 和 [发言顺序] 功能请使用左上角菜单按钮 ≡ `;
     }
 </script>
 </body>

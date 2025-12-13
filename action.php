@@ -488,10 +488,11 @@ function create_game()
         $white_wolf_num = (int)$_REQUEST['white_wolf_num'];
         $black_wolf_num = (int)$_REQUEST['black_wolf_num'];
         $knight_num = (int)$_REQUEST['knight_num'];
+        $guard_num = (int)$_REQUEST['guard_num'];
         $custom_num = (int)$_REQUEST['custom_num'];
         $hunzi_num = (int)$_REQUEST['hunzi_num'];
 
-        $total_num = $wolf_num + $villager_num + $prophet_num + $witch_num + $hunter_num + $fool_num + $white_wolf_num + $black_wolf_num + $knight_num + $custom_num + $hunzi_num;
+        $total_num = $wolf_num + $villager_num + $prophet_num + $witch_num + $hunter_num + $fool_num + $white_wolf_num + $black_wolf_num + $knight_num + $custom_num + $hunzi_num  + $guard_num;
 
         $roles = array();
         $index = 0;
@@ -526,6 +527,9 @@ function create_game()
         }
         for ($i = 1; $i <= $knight_num; $i++) {
             $roles[$index++] = "骑士";
+        }
+        for ($i = 1; $i <= $guard_num; $i++) {
+            $roles[$index++] = "守卫";
         }
         for ($i = 1; $i <= $custom_num; $i++) {
             $roles[$index++] = "自定义";
@@ -616,11 +620,11 @@ function messageAll($gameData)
         if ($diff_in_seconds > 8) {
             updateStatus(2);
         }
-        return createMessage('游戏开始 天黑请闭眼 <br> 请播放背景音乐 <br> 每个人假装一直点手机');
+        return createMessage('游戏开始 天黑请闭眼 <br> <span style="font-size: 65px">请音响师播放音乐</span> <br><span style="font-size: 65px">请每个人假装一直点手机</span>');
     }
 
     if ($status == '2') {
-        return createMessage('狼人 请睁眼杀人');
+        return createMessage('狼人 <span style="font-size: 70px">请睁眼杀人</span>');
     }
 
     if ($status == '3') {
