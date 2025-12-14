@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>狼人杀AI上帝3.0</title>
+    <title>狼人杀AI上帝3.4</title>
     <style>
 
         body {
@@ -152,7 +152,7 @@
 </head>
 <body>
 <div class="container">
-    <div id="version">3.0</div>
+    <div id="version">3.4</div>
     <div id="title"><span  id="title-1">狼人杀</span> <br><div id="title-2">上帝AI</div></div>
     <a href="board_pick_number.php" class="btn primary-btn border-btn">进入游戏</a>
     <br>
