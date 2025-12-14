@@ -160,7 +160,7 @@ if ($_REQUEST['name'] == 'wolf_kill') {
         }
     }
 
-    $message = '<b>* 🗡️ 领队选择杀 ' . $_REQUEST['number'] . '号 ' . $name  . '。</b>';
+    $message = '<b>🗡️🩸 领队选择杀 ' . $_REQUEST['number'] . '号 ' . $name  . '。</b>';
     writeChat($message);
 }
 
@@ -171,7 +171,7 @@ if ($_REQUEST['name'] == 'send_wolf_chat') {
 
 
 if ($_REQUEST['name'] == 'wolf_end') {
-    $message = '<b style="color:red;">* 领队结束狼人回合，请尽快进入闭眼状态</b>';
+    $message = '<b style="color:red;">⚠️ 领队结束狼人回合，请尽快进入闭眼状态</b>';
     writeChat($message);
     sleep(8);
     updateStatus(nextStep(2));
@@ -468,7 +468,7 @@ function writeChat($message)
 
 function clear_data()
 {
-    file_put_contents(CHAT_FILE, '<b>🐺狼人们, 请在这里商量一个好战术!💪</b>' . PHP_EOL);
+    file_put_contents(CHAT_FILE, '<b>🐺狼人们, 来商量一个好战术吧!😈</b>' . PHP_EOL);
 
     saveGameData(GAME_INFO);
 

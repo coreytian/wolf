@@ -183,41 +183,16 @@
             font-size: 40px;
         }
 
-        .message-row {
-            display: flex;
-            gap: 20px;
-            align-items: center;
-            justify-content: center;
-            flex-wrap: wrap; /* will wrap on small screens */
-            margin-bottom: 10px;
-        }
-
-        /* left box (new) */
-        #message-left {
-            flex: 0 0 300px; /* fixed-ish width but can shrink */
-            min-width: 30px;
-            background: #fff;
-            color: #333;
-            text-align: center;
-            padding: 12px 16px;
-            border-radius: 12px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-            font-size: 34px;
-        }
-
-        /* existing message becomes flexible */
         #message {
-            flex: 1 1 400px; /* take remaining space */
-            min-width: 220px;
             padding: 15px 30px 10px;
             text-align: center;
-            font-size: 90px; /* keep original large size */
+            font-size: 90px;
             font-weight: bold;
         }
 
         #board {
             text-align: center;
-            padding-left: 40px;
+            padding-left: 20px;
         }
 
         #board-2 {
@@ -412,7 +387,7 @@ foreach ($roleData as $player) {
     <div id="top-bar">
         <a href="./" target="_self" class="btn primary-btn" id="quit">退出</a>
         <!--        <a href="./" target="_self" class="btn primary-btn" id="quit"><i class="fa-solid fa-arrow-right-from-bracket"></i> 退出</a>-->
-<!--        <a href="./" class="btn primary-btn" id="check-death" style="">公布死者</a>-->
+        <!--        <a href="./" class="btn primary-btn" id="check-death" style="">公布死者</a>-->
         <a id="open-modal" class="btn primary-btn"></a>
 
 
@@ -446,10 +421,7 @@ foreach ($roleData as $player) {
     <div id="board-2"></div>
     <div id="message-bar">
         <div id="time"></div>
-        <div class="message-row">
-            <div id="message-left">💂🏻</div>
-            <div id="message" class="breathing-text"></div>
-        </div>
+        <div id="message" class="breathing-text"></div>
     </div>
 
     <div id="board"></div>
@@ -469,7 +441,7 @@ foreach ($roleData as $player) {
     // 将玩家号码和角色信息显示在页面上
     if (number && role && key && gameId) {
         //document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<span id="player-info-role" class="animate-load">【${role}】</span>`;
-         document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<button  id="show-role"  class="blink-animation btn">查看身份</button> <span id="player-info-role"  style="display: none;"><strong>【${role}】${info}</strong>(3秒后隐藏)</span>`;
+        document.getElementById('player-info').innerHTML = `${number}号 ${name}` + `<button  id="show-role"  class="blink-animation btn">查看身份</button> <span id="player-info-role"  style="display: none;"><strong>【${role}】${info}</strong>(3秒后隐藏)</span>`;
     } else {
         document.getElementById('player-info').innerHTML = '你还没有选号码，请退出';
     }
@@ -677,8 +649,8 @@ foreach ($roleData as $player) {
         const iframe = document.createElement('iframe');
         iframe.id = 'wolf-board-iframe';
         iframe.setAttribute('src', 'board_wolf.php');
-        iframe.setAttribute('width', '800');
-        iframe.setAttribute('height', '1100');
+        iframe.setAttribute('width', '850');
+        iframe.setAttribute('height', '1400');
         iframe.style.border = "none";
 
         // 将 iframe 添加到 board div 下面

@@ -23,6 +23,7 @@
         #message-input {
             width: 450px;
             font-size: 40px;
+            margin-bottom: 30px;
         }
 
         button, input, select {
@@ -37,6 +38,7 @@
         }
         #chat-form button{
             font-size: 40px;
+            margin-bottom: 6px;
         }
 
         /* highlight animation for input when quick text is appended */
@@ -64,10 +66,10 @@ $gameData = getGameData()['role'];
     <div id="left-panel">
         <b id="team"></b>
         <div id="lead" style="display: none;">
-            <span>你是狼人领队</span><br>
+            <span>你是狼人领队</span>
 <!--            <span>请选择要杀的号码</span>-->
             <select id="player-select">
-                <option value="">请选择要杀谁</option>
+                <option value="">请选择杀谁</option>
                 <?php
                 // Generate options for each player number
                 foreach ($gameData as $player) {
@@ -87,23 +89,30 @@ $gameData = getGameData()['role'];
         <form id="chat-form">
             <input type="text" id="message-input">
             <button type="submit">发送聊天</button>
-            <button type="button" id="clear-btn">清除</button>
-            <div id="quick-buttons" style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+<!--            <button type="button" id="clear-btn">清除</button>-->
+            <div>快捷输入:</div>
+            <div id="quick-buttons" style="margin-top:10px; gap:8px; flex-wrap:wrap;">
                 <button type="button" class="quick-btn" data-text="大家好">大家好</button>
-                <button type="button" class="quick-btn" data-text="哈哈哈哈">哈哈哈哈</button>
-                <button type="button" class="quick-btn" data-text="我同意">我同意</button>
-                <button type="button" class="quick-btn" data-text="不好">不好</button>
+                <button type="button" class="quick-btn" data-text="怎么玩?">怎么玩?</button>
                 <button type="button" class="quick-btn" data-text="谁跳?">谁跳?</button>
+                <button type="button" class="quick-btn" data-text="刀谁?">刀谁?</button>
+                <br><br>
                 <button type="button" class="quick-btn" data-text="我跳吧">我跳吧</button>
                 <button type="button" class="quick-btn" data-text="我不跳">我不跳</button>
                 <button type="button" class="quick-btn" data-text="我冲锋">我冲锋</button>
                 <button type="button" class="quick-btn" data-text="我倒钩">我倒钩</button>
                 <button type="button" class="quick-btn" data-text="我见机行事">我见机行事</button>
-                <button type="button" class="quick-btn" data-text="刀谁?">刀谁?</button>
-                <button type="button" class="quick-btn" data-text="大家见机行事吧">大家见机行事吧</button>
-                <button type="button" class="quick-btn" data-text="我们来商量一个好战术">我们来商量一个好战术</button>
-                <button type="button" class="quick-btn" data-text="来玩点花板子">来玩点花板子</button>
-                <button type="button" class="quick-btn" data-text="加油 小伙伴们!!💪">小伙伴们加油!!💪</button>
+                <button type="button" class="quick-btn" data-text="我怎么玩?">我怎么玩?</button>
+
+                <br><br>
+                <button type="button" class="quick-btn" data-text="好的">好的</button>
+                <button type="button" class="quick-btn" data-text="没事的">没事的</button>
+                <button type="button" class="quick-btn" data-text="哈哈哈哈😆">哈哈哈</button>
+                <button type="button" class="quick-btn" data-text="这把稳了">这把稳了</button>
+                <button type="button" class="quick-btn" data-text="来点花板子怎么样">来点花板子</button>
+                <button type="button" class="quick-btn" data-text="大家见机行事吧">大家见机行事</button>
+                <button type="button" class="quick-btn" data-text="商量好了吗 那我点结束了">那我点结束了</button>
+                <button type="button" class="quick-btn" data-text="加油!💪">加油!💪</button>
 
                 <!-- add more buttons as needed -->
             </div>
@@ -141,12 +150,12 @@ $gameData = getGameData()['role'];
     });
 
     // clear button
-    document.getElementById('clear-btn').addEventListener('click', function () {
-        messageInput.value = '';
-        messageInput.focus();
-        // remove any lingering highlight
-        messageInput.classList.remove('highlight');
-    });
+    // document.getElementById('clear-btn').addEventListener('click', function () {
+    //     messageInput.value = '';
+    //     messageInput.focus();
+    //     // remove any lingering highlight
+    //     messageInput.classList.remove('highlight');
+    // });
 
     let lastHeight = chatMessages.scrollHeight;
 
